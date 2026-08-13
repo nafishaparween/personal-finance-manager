@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+    {% block content %}
+        {% if transactions %}
+            <table border="1" cellpadding="8">
+                <tr>
+                    
+                    <th>Type</th>
+                    <th>Amount</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Description</th>
+                    <th>Action</th>
+                </tr>
+                {% for transaction in transactions %}
+                    <tr>
+                        
+                        <td>{{transaction['type']}}</td>
+                        <td>₹{{transaction['amount']}}</td>
+                        <td>{{transaction['category']}}</td>
+                        <td>{{transaction['date']}}</td>
+                        <td>{{transaction['description']}}</td>
+                        <td>
+                            <a href='/transactions/edit/{{transaction["id"]}}'><button> Edit </button></a> |
+                            <form action="/transactions/delete/{{ transaction['id'] }}" method="post"
+                                    onsubmit="return confirm('Are you sure you want to delete this transaction?');">
+
+                                    <button type="submit">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+
+                {% endfor %}
+            </table>
+        {% else %}
+            <p>No Transactions recorded </p>
+        {% endif %}
+        <a href='/dashboard'>back</a>
+        
+    {% endblock %}

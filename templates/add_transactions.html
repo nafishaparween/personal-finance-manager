@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+    {% block content %}
+        <h3> Add Transaction </h3>
+        
+        <form action="/transactions/add" method='post'>
+
+            <label> Type </label>
+            <select name="type" required>
+                <option value="">Select Type</option>
+                <option value="income"> Income </option>
+                <option value="expense"> Expense </option>
+            </select>
+            <br><br>
+
+            <label> Amount </label>
+            <input type="number" name="amount" required>
+            <br><br>
+
+            <label> Category </label>
+            <select name="category" required>
+                <option value=''>Select Category</option>
+                <option value="salary"> Salary </option>
+                <option value="rent"> Rent </option>
+                <option value="food"> Food </option>
+                <option value="shopping"> Shopping </option>
+                <option value="bill"> Bill </option>
+                <option value="other"> Other </option>
+            </select>
+            <br><br>
+
+            <label>Date</label>
+            <input type="date" name="date" required>
+            <br><br>
+
+            <label>Description</label>
+            <textarea name="description"></textarea>
+            <br><br>
+
+            <button type="submit">Save transaction </button>
+
+
+        </form>
+        <br>
+        <a href='/dashboard'>
+            <button> back </button>
+        </a>
+        <hr>
+    {% endblock %}

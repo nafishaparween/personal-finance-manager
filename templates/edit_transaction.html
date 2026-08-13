@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+    {% block content %}
+        <h3> Add Transaction </h3>
+        
+        <form action="/transactions/edit/{{transaction['id']}}" method='post'>
+
+            <label> Type </label>
+            <select name="type" required>
+                <option value="">Select Type</option>
+                <option value="income" {% if transaction['type']== 'income' %}selected{% endif %}>
+                     Income 
+                </option>
+                <option value="expense" {% if transaction['type']== 'expense' %}selected{% endif %}>
+                     Expense 
+                </option>
+            </select>
+            <br><br>
+
+            <label> Amount </label>
+            <input type="number" name="amount" value="{{transaction['amount']}}" required>
+            <br><br>
+
+            <label> Category </label>
+            <select name="category" required>
+                <option value=''>Select Category</option>
+                <option value="salary" {% if transaction['category']== 'salary' %}selected{% endif %}> Salary </option>
+                <option value="rent" {% if transaction['category']== 'rent' %}selected{% endif %}> Rent </option>
+                <option value="food" {% if transaction['category']== 'food' %}selected{% endif %}> Food </option>
+                <option value="shopping" {% if transaction['category']== 'shopping' %}selected{% endif %} > Shopping </option>
+                <option value="bill" {% if transaction['category']== 'bill' %}selected{% endif %}> Bill </option>
+                <option value="other" {% if transaction['category']== 'other' %}selected{% endif %}> Other </option>
+            </select>
+            <br><br>
+
+            <label>Date</label>
+            <input type="date" name="date" value="{{transaction['date']}}" required>
+            <br><br>
+
+            <label>Description</label>
+            <textarea name="description">{{transaction['description']}}</textarea>
+            <br><br>
+
+            <button type="submit">Save transaction </button>
+
+
+        </form>
+        <br>
+        <a href='/dashboard'>
+            <button> back </button>
+        </a>
+        <hr>
+    {% endblock %}

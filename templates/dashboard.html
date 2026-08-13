@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+    {% block content %}
+        <h2>Dashboard</h2>
+
+        <p>Welcome {{user['username']}} to your Personal Finance Manager.</p>
+        
+        <a href="/transactions/add"> <button>Add Transaction</button> </a>
+        
+        <a href="/transactions"> <button>View Transaction</button> </a>
+        <br><br>
+        <hr>
+
+        <h4>Financial Summary</h4>
+        
+            <p>Total Income: ₹{{total_income}}</p>
+            <p>Total expenses: ₹{{total_expense}}</p>
+            <p>Balance: ₹{{balance}}</p>
+         <hr>
+        <h4>Recent Transactions</h4>
+        {% if recent_transactions %}
+            <table border="4" cellpadding="8">
+                <tr>
+                    <th>Type</th>
+                        <th>Amount</th>
+                        <th>Category</th>
+                        <th>Date</th>
+                        <th>Description</th>
+                </tr>
+
+                {% for transaction in recent_transactions %}
+                        <tr>
+                            
+                            <td>{{transaction['type']}}</td>
+                            <td>₹{{transaction['amount']}}</td>
+                            <td>{{transaction['category']}}</td>
+                            <td>{{transaction['date']}}</td>
+                            <td>{{transaction['description']}}</td>
+                            
+                        </tr>
+
+                    {% endfor %}
+            </table>
+        {% else %}
+            <p>No recent transactions</p>
+        {% endif %}
+        <br><br>
+        <a href="/logout"> <button>Logout </button> </a>
+        
+    {% endblock %}
